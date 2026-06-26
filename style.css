@@ -176,6 +176,20 @@ a { text-decoration: none; }
   background: rgba(12,166,120,.10);
   border: 1px solid rgba(12,166,120,.3);
 }
+/* popular tags — flex-wrap chips */
+.tags { display: flex; flex-wrap: wrap; gap: .45rem; }
+.tag {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  padding: .35rem .7rem;
+  border-radius: 999px;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.tag:hover { background: var(--brand); color: #fff; border-color: var(--brand); }
+
 .side-card {
   margin-top: auto;
   padding: 1.2rem;
@@ -275,6 +289,37 @@ a { text-decoration: none; }
 }
 .post-body h4 { font-size: 1.05rem; margin-bottom: .3rem; }
 .post-body p  { font-size: .88rem; color: var(--muted); }
+
+/* travel tips list */
+.tips { list-style: none; display: grid; gap: .8rem; margin-bottom: 1.75rem; }
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: .9rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand);
+  border-radius: 12px;
+  padding: 1rem 1.1rem;
+}
+.tip-icon {
+  font-size: 1.3rem;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+.tip h4 { font-size: 1rem; margin-bottom: .2rem; }
+.tip p  { font-size: .88rem; color: var(--muted); }
+
+/* traveller quote */
+.quote {
+  background: linear-gradient(135deg, rgba(12,166,120,.10), rgba(255,146,43,.08));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 1.75rem 2rem;
+  text-align: center;
+}
+.quote p { font-size: 1.25rem; font-weight: 600; line-height: 1.4; }
+.quote cite { display: block; margin-top: .6rem; color: var(--muted); font-style: normal; font-size: .9rem; }
 
 /* ==================================================================
    FOOTER — Flexbox
