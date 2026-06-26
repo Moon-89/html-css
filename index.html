@@ -3,205 +3,90 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DevWeekends — CSS Layout Showcase</title>
-  <link rel="stylesheet" href="styles.css" />
+  <title>Static Layout — HTML & CSS</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- ============================================================
-       HEADER — Flexbox navbar (logo left, links right)
-       ============================================================ -->
-  <header class="site-header">
+  <!-- Overall page is a CSS Grid: header / nav / [sidebar + main] / footer -->
+  <div class="page">
+
+    <!-- ============ HEADER ============ -->
+    <header class="header">
+      <h1 class="logo">DevWeekends</h1>
+      <p class="tagline">A static, semantic, responsive layout</p>
+    </header>
+
+    <!-- ============ NAVIGATION BAR ============ -->
     <nav class="navbar">
-      <a href="#" class="brand">Dev<span>Weekends</span></a>
-      <ul class="nav-links">
-        <li><a href="#flexbox">Flexbox</a></li>
-        <li><a href="#positioning">Positioning</a></li>
-        <li><a href="#boxmodel">Box Model</a></li>
-        <li><a href="#grid">CSS Grid</a></li>
+      <ul class="nav-list">
+        <li><a href="#home" class="active">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
-      <button class="nav-cta">Get Started</button>
     </nav>
-  </header>
 
-  <!-- ============================================================
-       HERO — Flexbox centered content + relative/absolute badge
-       ============================================================ -->
-  <section class="hero">
-    <div class="hero-content">
-      <span class="hero-eyebrow">Static Layout · HTML &amp; CSS</span>
-      <h1>Master modern CSS layout in one page</h1>
-      <p>
-        A hands-on showcase of Flexbox, positioning, the box model,
-        and responsive CSS Grid — all built with plain HTML and CSS.
-      </p>
-      <div class="hero-actions">
-        <button class="btn btn-primary">View Sections</button>
-        <button class="btn btn-ghost">Read the README</button>
-      </div>
-      <!-- absolutely positioned ribbon, relative to .hero -->
-      <span class="hero-ribbon">No frameworks</span>
-    </div>
-  </section>
+    <!-- ============ BODY: sidebar + main side by side (Flexbox) ============ -->
+    <div class="body-wrap">
 
-  <main>
-    <!-- ============================================================
-         SECTION 1 — FLEXBOX
-         A row of feature cards that wrap and grow evenly.
-         ============================================================ -->
-    <section id="flexbox" class="section">
-      <div class="section-head">
-        <h2>1 · Flexbox</h2>
-        <p>One-dimensional layout. Distribute and align items along a row or column.</p>
-      </div>
-
-      <div class="flex-row">
-        <article class="feature-card">
-          <div class="feature-icon">⬌</div>
-          <h3>Direction</h3>
-          <p><code>flex-direction</code> sets the main axis — row or column.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">⇆</div>
-          <h3>Justify</h3>
-          <p><code>justify-content</code> spaces items along the main axis.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">↕</div>
-          <h3>Align</h3>
-          <p><code>align-items</code> positions items on the cross axis.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon">⤢</div>
-          <h3>Grow</h3>
-          <p><code>flex: 1</code> lets cards grow to fill free space evenly.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- ============================================================
-         SECTION 2 — POSITIONING (absolute vs relative)
-         ============================================================ -->
-    <section id="positioning" class="section section-alt">
-      <div class="section-head">
-        <h2>2 · Absolute vs Relative Positioning</h2>
-        <p>A <code>position: relative</code> parent is the anchor for its
-           <code>position: absolute</code> children.</p>
-      </div>
-
-      <div class="position-demo">
-        <!-- This box is the positioning context -->
-        <div class="pos-stage">
-          <span class="pos-label">position: relative (the stage)</span>
-
-          <!-- corners are absolutely positioned to the stage -->
-          <span class="pos-dot top-left">top-left</span>
-          <span class="pos-dot top-right">top-right</span>
-          <span class="pos-dot bottom-left">bottom-left</span>
-          <span class="pos-dot bottom-right">bottom-right</span>
-
-          <!-- centered with the transform trick -->
-          <span class="pos-dot center">centered</span>
-        </div>
-
-        <ul class="position-notes">
-          <li><strong>relative</strong> — nudges an element from its normal
-              spot and becomes the reference frame for absolute children.</li>
-          <li><strong>absolute</strong> — removed from normal flow, placed
-              against the nearest positioned ancestor.</li>
-          <li><strong>fixed / sticky</strong> — pinned to the viewport; see
-              the navbar, which is sticky on scroll.</li>
+      <!-- ---- SIDEBAR ---- -->
+      <aside class="sidebar">
+        <h2>Sidebar</h2>
+        <ul>
+          <li><a href="#">Dashboard</a></li>
+          <li><a href="#">Profile</a></li>
+          <li><a href="#">Settings</a></li>
+          <li><a href="#">Reports</a></li>
+          <li><a href="#">Help</a></li>
         </ul>
-      </div>
-    </section>
+      </aside>
 
-    <!-- ============================================================
-         SECTION 3 — BOX MODEL (margin / border / padding / content)
-         ============================================================ -->
-    <section id="boxmodel" class="section">
-      <div class="section-head">
-        <h2>3 · The Box Model</h2>
-        <p>Every element is a box: <strong>content</strong> wrapped by
-           <strong>padding</strong>, <strong>border</strong>, and
-           <strong>margin</strong>.</p>
-      </div>
+      <!-- ---- MAIN CONTENT ---- -->
+      <main class="content">
+        <!-- positioning context for the absolute badge below -->
+        <span class="badge">Absolute</span>
 
-      <div class="boxmodel-demo">
-        <div class="bm-margin">
-          <span class="bm-tag">margin</span>
-          <div class="bm-border">
-            <span class="bm-tag">border</span>
-            <div class="bm-padding">
-              <span class="bm-tag">padding</span>
-              <div class="bm-content">content</div>
-            </div>
-          </div>
-        </div>
+        <h2>Main Content</h2>
+        <p>
+          This is the main content area. It sits next to the sidebar using
+          <strong>Flexbox</strong>, while the whole page (header, nav, body,
+          footer) is structured with <strong>CSS Grid</strong>.
+        </p>
 
-        <ul class="boxmodel-legend">
-          <li><span class="swatch swatch-content"></span> content — the actual text/image</li>
-          <li><span class="swatch swatch-padding"></span> padding — space inside the border</li>
-          <li><span class="swatch swatch-border"></span> border — the edge of the box</li>
-          <li><span class="swatch swatch-margin"></span> margin — space outside, between boxes</li>
-          <li><code>box-sizing: border-box</code> keeps width predictable.</li>
-        </ul>
-      </div>
-    </section>
+        <h3>Absolute vs Relative Positioning</h3>
+        <p>
+          The blue <em>“Absolute”</em> badge in the top-right corner is set to
+          <code>position: absolute</code>. Its parent (this content box) is
+          <code>position: relative</code>, so the badge is placed against the
+          corner of <em>this</em> box rather than the whole page.
+        </p>
 
-    <!-- ============================================================
-         SECTION 4 — CSS GRID (responsive gallery)
-         ============================================================ -->
-    <section id="grid" class="section section-alt">
-      <div class="section-head">
-        <h2>4 · Responsive CSS Grid</h2>
-        <p>Two-dimensional layout. This gallery reflows from 4 → 2 → 1
-           columns using <code>auto-fit</code> and <code>minmax()</code>.</p>
-      </div>
+        <article class="card">
+          <h3>Box Model in Action</h3>
+          <p>
+            Every section here uses clear <code>margin</code>,
+            <code>padding</code>, and <code>border</code>. With
+            <code>box-sizing: border-box</code>, padding and border are counted
+            inside the declared width, so layouts stay predictable.
+          </p>
+        </article>
 
-      <div class="grid-gallery">
-        <div class="grid-item">01</div>
-        <div class="grid-item">02</div>
-        <div class="grid-item">03</div>
-        <div class="grid-item">04</div>
-        <div class="grid-item">05</div>
-        <div class="grid-item">06</div>
-        <div class="grid-item">07</div>
-        <div class="grid-item">08</div>
-      </div>
+        <article class="card">
+          <h3>Responsive</h3>
+          <p>
+            Resize the window: under 768px the sidebar and content stack into a
+            single column, and the navigation wraps.
+          </p>
+        </article>
+      </main>
 
-      <!-- A named-area grid layout that stacks on mobile -->
-      <div class="grid-dashboard">
-        <div class="dash dash-side">sidebar</div>
-        <div class="dash dash-main">main content</div>
-        <div class="dash dash-aside">aside</div>
-        <div class="dash dash-foot">footer</div>
-      </div>
-    </section>
-  </main>
-
-  <!-- ============================================================
-       FOOTER — Flexbox columns that wrap on small screens
-       ============================================================ -->
-  <footer class="site-footer">
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h4>DevWeekends</h4>
-        <p>A static CSS layout showcase built for learning.</p>
-      </div>
-      <div class="footer-col">
-        <h4>Sections</h4>
-        <a href="#flexbox">Flexbox</a>
-        <a href="#positioning">Positioning</a>
-        <a href="#boxmodel">Box Model</a>
-        <a href="#grid">CSS Grid</a>
-      </div>
-      <div class="footer-col">
-        <h4>Built with</h4>
-        <a href="#">HTML5</a>
-        <a href="#">CSS3</a>
-        <a href="#">No frameworks</a>
-      </div>
     </div>
-    <p class="footer-bottom">© 2026 DevWeekends · Made with plain HTML &amp; CSS.</p>
-  </footer>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+      <p>© 2026 DevWeekends · Built with semantic HTML &amp; CSS — no frameworks.</p>
+    </footer>
+
+  </div>
 </body>
 </html>
