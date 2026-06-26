@@ -1,32 +1,25 @@
-# Static Multi-Section Layout — HTML & CSS
+# Wanderlust — Travel Blog Layout
 
-A framework-free, semantic, responsive page layout built with `index.html` and
-`style.css`. Open `index.html` in any browser — no build step.
+A framework-free, semantic, responsive travel-blog page built with
+`index.html` and `style.css`. Open `index.html` in any browser — no build step.
 
-## Structure
+## Layout
 
-The page has five semantic sections:
+Five semantic sections — header, navigation bar, sidebar, main content, footer:
 
 ```
 ┌──────────────── header ────────────────┐
 ├────────────────  nav  ──────────────────┤
-│  sidebar  │        main content          │   ← Flexbox (side by side)
+│ sidebar │        main content           │   ← Flexbox (side by side)
 ├──────────────── footer ─────────────────┤
 ```
 
-The **overall page** is laid out with **CSS Grid** (`grid-template-areas`),
-while the **sidebar + main content** sit horizontally using **Flexbox**.
-
-## What it demonstrates
-
-| Requirement | Where |
-| --- | --- |
-| Semantic multi-section layout | `<header>`, `<nav>`, `<aside>`, `<main>`, `<footer>` |
-| CSS Grid for the overall page | `.page { display: grid; grid-template-areas: … }` |
-| Flexbox for sidebar + content | `.body-wrap { display: flex }`, plus the navbar |
-| Absolute vs relative positioning | `.content` is `position: relative`; the `.badge` inside it is `position: absolute` (pinned to the content's top-right corner) |
-| Margin, padding & box model | `box-sizing: border-box` globally; explicit margin/padding/border on every section and card |
-| Responsive — one column | Under 768px the sidebar/content stack and the nav goes vertical |
+- **Overall page** → **CSS Grid** (`grid-template-areas`)
+- **Sidebar + main content** → **Flexbox**
+- The featured article's **★ Featured** badge → `position: absolute` inside a
+  `position: relative` content box
+- Consistent **margin / padding / border** with `box-sizing: border-box`
+- **Responsive** → under 768px everything collapses to a single column
 
 ## Run it
 
@@ -40,7 +33,7 @@ xdg-open index.html   # Linux
 
 ```
 .
-├── index.html   # semantic markup
+├── index.html   # semantic markup (real travel-blog content)
 ├── style.css    # grid + flexbox + positioning + box model
 └── README.md
 ```

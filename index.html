@@ -3,119 +3,119 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Nimbus — Static Layout Showcase</title>
+  <title>Wanderlust — Travel Stories</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- Overall page = CSS Grid: header / nav / [sidebar + main] / footer -->
   <div class="page">
 
     <!-- ============ HEADER ============ -->
     <header class="header">
       <div class="brand">
-        <span class="brand-mark">◈</span>
+        <span class="brand-mark">✈</span>
         <div>
-          <h1 class="logo">Nimbus</h1>
-          <p class="tagline">Semantic · Responsive · Framework-free</p>
+          <h1 class="logo">Wanderlust</h1>
+          <p class="tagline">Stories from around the world</p>
         </div>
       </div>
       <div class="header-actions">
         <button class="btn btn-ghost">Sign in</button>
-        <button class="btn btn-solid">Get started</button>
+        <button class="btn btn-solid">Subscribe</button>
       </div>
     </header>
 
-    <!-- ============ NAVIGATION BAR (Flexbox) ============ -->
+    <!-- ============ NAVIGATION BAR ============ -->
     <nav class="navbar">
       <ul class="nav-list">
-        <li><a href="#home" class="active">🏠 Home</a></li>
-        <li><a href="#about">✦ About</a></li>
-        <li><a href="#services">⚙ Services</a></li>
-        <li><a href="#work">◆ Work</a></li>
-        <li><a href="#contact">✉ Contact</a></li>
+        <li><a href="#" class="active">Home</a></li>
+        <li><a href="#">Destinations</a></li>
+        <li><a href="#">Guides</a></li>
+        <li><a href="#">Food</a></li>
+        <li><a href="#">About</a></li>
       </ul>
-      <span class="nav-meta">v1.0</span>
+      <span class="nav-meta">🔍 Search</span>
     </nav>
 
-    <!-- ============ BODY: sidebar + main (Flexbox) ============ -->
+    <!-- ============ BODY: sidebar + main ============ -->
     <div class="body-wrap">
 
       <!-- ---- SIDEBAR ---- -->
       <aside class="sidebar">
-        <h2 class="sidebar-title">Menu</h2>
+        <h2 class="sidebar-title">Categories</h2>
         <ul class="side-nav">
-          <li><a href="#" class="active"><span>▸</span> Dashboard</a></li>
-          <li><a href="#"><span>▸</span> Profile</a></li>
-          <li><a href="#"><span>▸</span> Projects</a></li>
-          <li><a href="#"><span>▸</span> Reports</a></li>
-          <li><a href="#"><span>▸</span> Settings</a></li>
+          <li><a href="#" class="active"><span>▸</span> Asia</a></li>
+          <li><a href="#"><span>▸</span> Europe</a></li>
+          <li><a href="#"><span>▸</span> Africa</a></li>
+          <li><a href="#"><span>▸</span> Americas</a></li>
+          <li><a href="#"><span>▸</span> Oceania</a></li>
         </ul>
 
         <div class="side-card">
-          <h3>Pro tip</h3>
-          <p>Resize the window to watch the layout collapse to one column.</p>
+          <h3>Newsletter</h3>
+          <p>Get a new travel story in your inbox every week.</p>
+          <button class="btn btn-solid btn-block">Join free</button>
         </div>
       </aside>
 
       <!-- ---- MAIN CONTENT ---- -->
       <main class="content">
-        <!-- absolute element pinned to this relative content box -->
-        <span class="badge">● Live</span>
-
-        <section class="hero-block">
-          <span class="eyebrow">Static Layout Showcase</span>
-          <h2>Build clean layouts with Grid &amp; Flexbox</h2>
+        <!-- featured article -->
+        <article class="feature">
+          <span class="badge">★ Featured</span>
+          <span class="eyebrow">Japan · Spring</span>
+          <h2>Chasing cherry blossoms across Kyoto</h2>
           <p class="lead">
-            The whole page is structured with <strong>CSS Grid</strong>, while this
-            content sits beside the sidebar using <strong>Flexbox</strong>. The
-            green badge above is <code>position: absolute</code> inside a
-            <code>position: relative</code> box.
+            Two weeks wandering ancient temples, quiet bamboo groves, and
+            riverside paths blanketed in pink. Here's how to plan the perfect
+            sakura trip without the crowds.
           </p>
-        </section>
+          <div class="feature-meta">
+            <span>By Maya Khan</span>
+            <span>·</span>
+            <span>8 min read</span>
+          </div>
+        </article>
 
-        <!-- stat cards: a small inner grid -->
-        <div class="stats">
-          <article class="stat">
-            <span class="stat-num">5</span>
-            <span class="stat-label">Sections</span>
+        <!-- article grid -->
+        <h3 class="section-label">Latest stories</h3>
+        <div class="posts">
+          <article class="post">
+            <div class="post-thumb thumb-1"></div>
+            <div class="post-body">
+              <span class="post-tag">Italy</span>
+              <h4>A slow weekend in Florence</h4>
+              <p>Espresso, frescoes, and getting happily lost in the backstreets.</p>
+            </div>
           </article>
-          <article class="stat">
-            <span class="stat-num">2</span>
-            <span class="stat-label">Layout systems</span>
-          </article>
-          <article class="stat">
-            <span class="stat-num">1</span>
-            <span class="stat-label">Column on mobile</span>
-          </article>
-          <article class="stat">
-            <span class="stat-num">0</span>
-            <span class="stat-label">Frameworks</span>
-          </article>
-        </div>
 
-        <div class="cards">
-          <article class="card">
-            <div class="card-icon">▦</div>
-            <h3>CSS Grid</h3>
-            <p>The page template (header, nav, body, footer) is defined with named grid areas.</p>
+          <article class="post">
+            <div class="post-thumb thumb-2"></div>
+            <div class="post-body">
+              <span class="post-tag">Morocco</span>
+              <h4>Nights in the Sahara</h4>
+              <p>Camel treks, mint tea, and a sky absolutely full of stars.</p>
+            </div>
           </article>
-          <article class="card">
-            <div class="card-icon">⬌</div>
-            <h3>Flexbox</h3>
-            <p>Sidebar and main content align horizontally and stack when space runs out.</p>
+
+          <article class="post">
+            <div class="post-thumb thumb-3"></div>
+            <div class="post-body">
+              <span class="post-tag">Iceland</span>
+              <h4>Driving the Ring Road</h4>
+              <p>Waterfalls, black-sand beaches, and chasing the northern lights.</p>
+            </div>
           </article>
-          <article class="card">
-            <div class="card-icon">⌖</div>
-            <h3>Positioning</h3>
-            <p>Relative content box anchors the absolutely-positioned “Live” badge.</p>
-          </article>
-          <article class="card">
-            <div class="card-icon">▣</div>
-            <h3>Box Model</h3>
-            <p>Consistent margin, padding, and borders with <code>border-box</code> sizing.</p>
+
+          <article class="post">
+            <div class="post-thumb thumb-4"></div>
+            <div class="post-body">
+              <span class="post-tag">Peru</span>
+              <h4>The trail to Machu Picchu</h4>
+              <p>Four days through the Andes to the lost city of the Incas.</p>
+            </div>
           </article>
         </div>
       </main>
@@ -125,12 +125,12 @@
     <!-- ============ FOOTER ============ -->
     <footer class="footer">
       <div class="footer-inner">
-        <span class="brand-mark small">◈</span>
-        <p>© 2026 Nimbus · Built with semantic HTML &amp; CSS — no frameworks.</p>
+        <span class="brand-mark small">✈</span>
+        <p>© 2026 Wanderlust · Travel stories from everywhere.</p>
         <div class="footer-links">
+          <a href="#">Instagram</a>
+          <a href="#">Contact</a>
           <a href="#">Privacy</a>
-          <a href="#">Terms</a>
-          <a href="#">GitHub</a>
         </div>
       </div>
     </footer>
