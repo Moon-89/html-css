@@ -4,15 +4,16 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wanderlust — Travel Stories</title>
+  <meta name="description" content="Wanderlust — travel stories, guides and tips from around the world." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="page">
 
-    <!-- ============ HEADER ============ -->
+    <!-- ============ HEADER ============ (Flexbox) -->
     <header class="header">
       <div class="brand">
         <span class="brand-mark">✈</span>
@@ -27,19 +28,19 @@
       </div>
     </header>
 
-    <!-- ============ NAVIGATION BAR ============ -->
+    <!-- ============ NAVIGATION BAR ============ (Flexbox, sticky) -->
     <nav class="navbar">
       <ul class="nav-list">
         <li><a href="#" class="active">Home</a></li>
-        <li><a href="#">Destinations</a></li>
-        <li><a href="#">Guides</a></li>
-        <li><a href="#">Food</a></li>
-        <li><a href="#">About</a></li>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#tips">Tips</a></li>
+        <li><a href="#about">About</a></li>
       </ul>
       <span class="nav-meta">🔍 Search</span>
     </nav>
 
-    <!-- ============ BODY: sidebar + main ============ -->
+    <!-- ============ BODY: sidebar + main side by side (Flexbox) ============ -->
     <div class="body-wrap">
 
       <!-- ---- SIDEBAR ---- -->
@@ -66,115 +67,118 @@
         <div class="side-card">
           <h3>Newsletter</h3>
           <p>Get a new travel story in your inbox every week.</p>
-          <button class="btn btn-solid btn-block">Join free</button>
+          <button class="btn btn-block">Join free</button>
         </div>
       </aside>
 
-      <!-- ---- MAIN CONTENT ---- -->
+      <!-- ---- MAIN CONTENT ---- (position: relative wrapper) -->
       <main class="content">
-        <!-- featured article -->
-        <article class="feature">
+
+        <!-- HERO / featured article -->
+        <article class="hero">
+          <!-- ABSOLUTE badge pinned inside the RELATIVE hero -->
           <span class="badge">★ Featured</span>
-          <span class="eyebrow">Japan · Spring</span>
-          <h2>Chasing cherry blossoms across Kyoto</h2>
-          <p class="lead">
-            Two weeks wandering ancient temples, quiet bamboo groves, and
-            riverside paths blanketed in pink. Here's how to plan the perfect
-            sakura trip without the crowds.
-          </p>
-          <div class="feature-meta">
-            <span>By Maya Khan</span>
-            <span>·</span>
-            <span>8 min read</span>
+          <div class="hero-inner">
+            <span class="eyebrow">Japan · Spring</span>
+            <h2>Chasing cherry blossoms across Kyoto</h2>
+            <p class="lead">
+              Two weeks wandering ancient temples, quiet bamboo groves, and
+              riverside paths blanketed in pink — here's how to plan the perfect
+              sakura trip without the crowds.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-solid">Read story</button>
+              <button class="btn btn-outline">Save for later</button>
+            </div>
+            <div class="hero-meta">
+              <span>By Maya Khan</span><span>·</span><span>8 min read</span>
+            </div>
           </div>
         </article>
 
-        <!-- article grid -->
-        <h3 class="section-label">Latest stories</h3>
-        <div class="posts">
-          <article class="post">
-            <div class="post-thumb thumb-1"></div>
-            <div class="post-body">
-              <span class="post-tag">Italy</span>
-              <h4>A slow weekend in Florence</h4>
-              <p>Espresso, frescoes, and getting happily lost in the backstreets.</p>
-            </div>
-          </article>
-
-          <article class="post">
-            <div class="post-thumb thumb-2"></div>
-            <div class="post-body">
-              <span class="post-tag">Morocco</span>
-              <h4>Nights in the Sahara</h4>
-              <p>Camel treks, mint tea, and a sky absolutely full of stars.</p>
-            </div>
-          </article>
-
-          <article class="post">
-            <div class="post-thumb thumb-3"></div>
-            <div class="post-body">
-              <span class="post-tag">Iceland</span>
-              <h4>Driving the Ring Road</h4>
-              <p>Waterfalls, black-sand beaches, and chasing the northern lights.</p>
-            </div>
-          </article>
-
-          <article class="post">
-            <div class="post-thumb thumb-4"></div>
-            <div class="post-body">
-              <span class="post-tag">Peru</span>
-              <h4>The trail to Machu Picchu</h4>
-              <p>Four days through the Andes to the lost city of the Incas.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- travel tips section -->
-        <h3 class="section-label">Travel tips</h3>
-        <ul class="tips">
-          <li class="tip">
-            <span class="tip-icon">🎒</span>
-            <div>
-              <h4>Pack light, layer up</h4>
-              <p>One carry-on and versatile layers beat a heavy suitcase every time.</p>
-            </div>
-          </li>
-          <li class="tip">
-            <span class="tip-icon">💳</span>
-            <div>
-              <h4>Carry a backup card</h4>
-              <p>Keep a second card and some local cash separate from your wallet.</p>
-            </div>
-          </li>
-          <li class="tip">
-            <span class="tip-icon">🗺️</span>
-            <div>
-              <h4>Download offline maps</h4>
-              <p>Save your route before you lose signal in the mountains or metro.</p>
-            </div>
-          </li>
-        </ul>
-
-        <!-- stats band — Flexbox row -->
-        <h3 class="section-label">By the numbers</h3>
-        <div class="stats">
-          <div class="stat">
-            <span class="stat-num">62</span>
-            <span class="stat-label">Countries</span>
+        <!-- DESTINATIONS — card grid (CSS Grid, auto-fit) -->
+        <section id="destinations">
+          <div class="section-head">
+            <h3 class="section-label">Latest stories</h3>
+            <a href="#" class="see-all">See all →</a>
           </div>
-          <div class="stat">
-            <span class="stat-num">340+</span>
-            <span class="stat-label">Stories</span>
+          <div class="posts">
+            <article class="post">
+              <div class="post-thumb thumb-1"><span class="post-chip">Italy</span></div>
+              <div class="post-body">
+                <h4>A slow weekend in Florence</h4>
+                <p>Espresso, frescoes, and getting happily lost in the backstreets.</p>
+                <a href="#" class="read-more">Read more →</a>
+              </div>
+            </article>
+
+            <article class="post">
+              <div class="post-thumb thumb-2"><span class="post-chip">Morocco</span></div>
+              <div class="post-body">
+                <h4>Nights in the Sahara</h4>
+                <p>Camel treks, mint tea, and a sky absolutely full of stars.</p>
+                <a href="#" class="read-more">Read more →</a>
+              </div>
+            </article>
+
+            <article class="post">
+              <div class="post-thumb thumb-3"><span class="post-chip">Iceland</span></div>
+              <div class="post-body">
+                <h4>Driving the Ring Road</h4>
+                <p>Waterfalls, black-sand beaches, and chasing the northern lights.</p>
+                <a href="#" class="read-more">Read more →</a>
+              </div>
+            </article>
+
+            <article class="post">
+              <div class="post-thumb thumb-4"><span class="post-chip">Peru</span></div>
+              <div class="post-body">
+                <h4>The trail to Machu Picchu</h4>
+                <p>Four days through the Andes to the lost city of the Incas.</p>
+                <a href="#" class="read-more">Read more →</a>
+              </div>
+            </article>
           </div>
-          <div class="stat">
-            <span class="stat-num">28k</span>
-            <span class="stat-label">Readers</span>
+        </section>
+
+        <!-- TRAVEL TIPS — Flexbox list -->
+        <section id="tips">
+          <h3 class="section-label">Travel tips</h3>
+          <ul class="tips">
+            <li class="tip">
+              <span class="tip-icon">🎒</span>
+              <div>
+                <h4>Pack light, layer up</h4>
+                <p>One carry-on and versatile layers beat a heavy suitcase every time.</p>
+              </div>
+            </li>
+            <li class="tip">
+              <span class="tip-icon">💳</span>
+              <div>
+                <h4>Carry a backup card</h4>
+                <p>Keep a second card and some local cash separate from your wallet.</p>
+              </div>
+            </li>
+            <li class="tip">
+              <span class="tip-icon">🗺️</span>
+              <div>
+                <h4>Download offline maps</h4>
+                <p>Save your route before you lose signal in the mountains or metro.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- STATS BAND — Flexbox row -->
+        <section id="about">
+          <h3 class="section-label">By the numbers</h3>
+          <div class="stats">
+            <div class="stat"><span class="stat-num">62</span><span class="stat-label">Countries</span></div>
+            <div class="stat"><span class="stat-num">340+</span><span class="stat-label">Stories</span></div>
+            <div class="stat"><span class="stat-num">28k</span><span class="stat-label">Readers</span></div>
+            <div class="stat"><span class="stat-num">9</span><span class="stat-label">Years on the road</span></div>
           </div>
-          <div class="stat">
-            <span class="stat-num">9</span>
-            <span class="stat-label">Years on the road</span>
-          </div>
-        </div>
+        </section>
 
         <!-- traveller quote -->
         <blockquote class="quote">
@@ -182,7 +186,7 @@
           <cite>— Anonymous</cite>
         </blockquote>
 
-        <!-- where to next CTA -->
+        <!-- WHERE TO NEXT — CTA (Flexbox) -->
         <section class="cta">
           <div class="cta-text">
             <h3>Where to next?</h3>
@@ -197,11 +201,13 @@
 
     </div>
 
-    <!-- ============ FOOTER ============ -->
+    <!-- ============ FOOTER ============ (Flexbox) -->
     <footer class="footer">
       <div class="footer-inner">
-        <span class="brand-mark small">✈</span>
-        <p>© 2026 Wanderlust · Travel stories from everywhere.</p>
+        <div class="footer-brand">
+          <span class="brand-mark small">✈</span>
+          <p>© 2026 Wanderlust · Travel stories from everywhere.</p>
+        </div>
         <div class="footer-links">
           <a href="#">Instagram</a>
           <a href="#">Contact</a>
