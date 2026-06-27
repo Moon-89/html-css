@@ -364,63 +364,6 @@ h1, h2, h3, h4, .logo { font-family: var(--serif); }
 .tip h4 { font-size: 1.08rem; margin-bottom: .2rem; }
 .tip p  { font-size: .88rem; color: var(--muted); }
 
-/* STATS — Flexbox row */
-.stats { display: flex; flex-wrap: wrap; gap: 1rem; }
-.stat {
-  flex: 1 1 120px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  padding: 1.3rem 1rem;
-  background: var(--soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-s);
-  transition: transform .15s, box-shadow .2s;
-}
-.stat:hover { transform: translateY(-3px); box-shadow: var(--shadow-s); }
-.stat-num { font-family: var(--serif); font-size: 2.1rem; font-weight: 800; color: var(--brand); line-height: 1; }
-.stat-label { margin-top: .4rem; font-size: .7rem; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); }
-
-/* QUOTE */
-.quote {
-  border-left: 4px solid var(--brand);
-  background: var(--soft);
-  border-radius: 0 var(--radius-s) var(--radius-s) 0;
-  padding: 1.75rem 2rem;
-}
-.quote p { font-family: var(--serif); font-size: 1.5rem; font-style: italic; line-height: 1.35; }
-.quote cite { display: block; margin-top: .7rem; color: var(--muted); font-style: normal; font-size: .9rem; }
-
-/* CTA — Flexbox accent panel */
-.cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1.2rem;
-  padding: 1.9rem 2rem;
-  border-radius: var(--radius);
-  background: linear-gradient(150deg, var(--accent), var(--accent-d));
-  color: var(--surface);
-  box-shadow: var(--shadow-s);
-}
-.cta-text h3 { font-size: 1.6rem; margin-bottom: .3rem; }
-.cta-text p  { font-size: .9rem; opacity: .92; max-width: 42ch; }
-.cta-form { display: flex; gap: .5rem; flex-wrap: wrap; }
-.cta-input {
-  font-family: var(--sans); font-size: .9rem;
-  padding: .65rem 1rem;
-  min-width: 220px;
-  border: 1px solid transparent;
-  border-radius: var(--radius-s);
-  background: var(--surface);
-  color: var(--ink);
-}
-.cta-input:focus { outline: 2px solid #ffd9a0; outline-offset: 1px; }
-.cta .btn-solid { color: var(--accent-d); background: #ffd9a0; border-color: #ffd9a0; }
-.cta .btn-solid:hover { background: #ffe7c2; border-color: #ffe7c2; }
-
 /* ==================================================================
    FOOTER — Flexbox
    ================================================================== */
@@ -460,10 +403,6 @@ h1, h2, h3, h4, .logo { font-family: var(--serif); }
 
   .header { flex-direction: column; align-items: flex-start; }
   .hero { padding: 2rem 1.5rem; }
-
-  .cta { flex-direction: column; align-items: flex-start; }
-  .cta-form { width: 100%; }
-  .cta-input { flex: 1; min-width: 0; }
 
   .footer-inner { flex-direction: column; text-align: center; }
 }
